@@ -19,11 +19,12 @@ Features needed for 3.0
   - but what about carl's use cases of using these transforms to fail requests? is this the right way to fail a delete request? what about how to fail (e.g. 403) a request to access a single resource, in the case that a request for a collection containing that resource would succeed (just with the resource omitted)?
 
 - Dbs, transactions, multiple queries
-  - Add a waterline adapter so we can postgres? Maybe just support postgres with knex? (But populate is nice...)
+  - Add a waterline adapter so we can postgres? Maybe just support postgres with knex? (But populate is nice, and this library kinda assumes it'll have a model to read... even though the downside is that waterline doesn't seem to support a lot of postgres-specific goodness, and transactions are still undocumented)
   - If we have every request map to one adapter function call, the adapter function calls can enforce atomicity as well as the backing database can. In postgres, that can be a pure transaction. In mongo, we can at least do pre-checks where possible to minimize chance that one of the requests will fail? (E.g. we could address #121 by calling validate on all docs before saving any of them.)
   - Questions:
     - Is there a more robust way to do transactions in mongo? See Adam's email
       - we can apply the idea of a two-phase commit in mongo, treating each atomic document update like we would a separate database in the normal distributed, two-phase setup. this does leave open the possibility, though, of the app seeing intermediate results.
+       - See https://www.npmjs.com/package/fawn
     - What if we want to do multiple adapter methods across a single transaction? Could we make something like 
       ```
       const t = adapter.transaction();
