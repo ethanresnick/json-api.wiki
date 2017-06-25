@@ -8,6 +8,7 @@ Features needed for 3.0
 - Adapters
   - mongoose adapter should really use the update method on updates, not a select and then re-save(). (See #92.) This means that all model validations will have to operate only on the field value in question, because the whole doc may not be present (http://mongoosejs.com/docs/validation.html#update-validators-and-this).
      - See https://kev.inburke.com/kevin/faster-correct-database-queries/#highlighter_302237
+  - at least we should document mongo settings for more consistency (write majority, read majority or linearizable): https://aphyr.com/posts/322-call-me-maybe-mongodb-stale-reads http://www.dagolden.com/index.php/2633/no-more-dirty-reads-with-mongodb/ https://docs.mongodb.com/manual/reference/read-concern/
   - should we change the adapter interface? possibilities...
     - fortune does something interesting where includes are actually not provided to adapter.find(). That sorta makes sense (an include is just another find(), so why make adapter.find() know about includes specifically), but it seems to take away some possibility for joins. Waterline seems to let adapters opt-in to various features, so they can support joining or not. if they do, that's used; if not, multiple find()s are used. that's cool.
     - an interesting idea would be to use waterline all the way through, but then we'd lose mongoose validations. so i could add a "waterline adapter", which itself works with any waterline adapter. then my adapters are basically orms, which talk to their own adapters.
