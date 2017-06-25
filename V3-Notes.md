@@ -2,7 +2,7 @@ Features needed for 3.0
 
 - Pagination & filtering
   - just pass settings to adapter
-  - make sure we're not opening up query injection vulnerabilities when we handle this info in the adapter.
+  - make sure we're not opening up query injection vulnerabilities when we handle this info in the adapter. or, ideally, if we define a standard format, we can do some of this prevention before the data reaches the adapter.
   - since i don't have a format for this yet, using waterline's probably makes the most sense.
 
 - Adapters
