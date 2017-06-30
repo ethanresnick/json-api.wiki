@@ -43,7 +43,15 @@ Features needed for 3.0
 - Nested includes
  
 - Add features that JSON:API has been slow to add, but that have just proven essential...
-   - https://github.com/json-api/json-api/issues/795
-   - ?? https://github.com/json-api/json-api/issues/862
-   - ?? https://github.com/json-api/json-api/issues/600
-   - Others? Simpler id scheme? Make a serializer that doesn't use json-api at all, to implement something like Goal app or Micro API?
+   - [create with related resource] https://github.com/json-api/json-api/issues/795
+      - solution for now: go with the approach at https://github.com/json-api/json-api/issues/795#issuecomment-312362533
+
+   - [multiple types] https://github.com/json-api/json-api/issues/862
+      - solution for now: `meta.labels` array in each resource. extra fields present when that contains a given "subtype". no support for setting it, atm. Use base type in `type` key. Optionally create collections directly for these other labels, or a filter param on the base url.
+
+   - [version field for optimistic locking] https://github.com/json-api/json-api/issues/600
+
+   - [linking in complex attributes] https://github.com/json-api/json-api/issues/383
+      - solution for now: meta isn't reserved in complex attributes so this is tricky. i'd say just use normalized data and we'll figure it out later.
+
+   - Others? Simpler id scheme? Make a serializer that doesn't use json-api at all, to implement something like Goal app or Micro API? linking in complex attributes? 
