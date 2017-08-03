@@ -1,3 +1,6 @@
+Try conventional commits!
+https://conventionalcommits.org/
+
 Features needed for 3.0
 
 - Pagination & filtering
