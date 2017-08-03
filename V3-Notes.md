@@ -23,6 +23,7 @@ Features needed for 3.0
   - for transforming response content, obv. linkage needs to be transformable, but...
       - how does the notion of transforming linkage fit with the notion of transforming the request-derived query? I'd imagine that anyone transforming linkage (i.e., types and ids) might want to transform the type/id parsed from the url in the same way
   - but what about carl's use cases of using these transforms to fail requests? is this the right way to fail a delete request? what about how to fail (e.g. 403) a request to access a single resource, in the case that a request for a collection containing that resource would succeed (just with the resource omitted)?
+     - transducers can probably help here (https://gist.github.com/ethanresnick/ed0a3be0d37ab6edd3efe5b8593ef301) but, conceptually, we have to figure out a little more about what these transforms are [i.e., what their result should be-- a partial response doc? a resource or error object?]. For now, I like the resource or error object id.
 
 - Dbs, transactions, multiple queries
   - Add a waterline adapter so we can postgres? Maybe just support postgres with knex? (But populate is nice, and this library kinda assumes it'll have a model to read... even though the downside is that waterline doesn't seem to support a lot of postgres-specific goodness, and transactions are still undocumented)
