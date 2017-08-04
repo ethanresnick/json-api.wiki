@@ -20,6 +20,16 @@ Features needed for 3.0
   - allow user to transform the query that's built from the request, not just the resources sent to/returned from the db. E.g., we can filter on some virtuals (those that are simple aliases) by transforming the query so the query contains a where that uses the field names as they're stored in the db (#103). See also #110.
      - label mappers can be subsumed by this, and we'll get a performance boost. instead of doing a separate query for the matching ids, they just add a where clause to the query. Usually, it'll be something simple like (where status=drafts or where time>=date.now()) but, in the degenerate case, it could just be a list of ids to. this is more performant, more consistent (saves a race condition between queries) and more elegant to implement.
      - Note: this could be the solution to #104 as well: at this "transform the query" stage, we modify the query to remove requests for any protected fields, and then remove any includes for those removed fields. If the fields to remove (with a predicate fn testing whether the user has access) were defined declaratively, we could do this automatically to minimize the bugs. Maybe this could become a more full-fledged permissions system?
+     - Misc links re the above new approach (using Waterline as somewhat of a reference)
+       - https://docs.google.com/drawings/d/1u7xb5jDY5i2oeVRP2-iOGGVsFbosqTMWh9wfmY3BTfw/edit
+       - https://github.com/balderdashy/waterline/blob/master/lib/waterline/utils/query/forge-stage-two-query.js
+       - https://github.com/balderdashy/waterline/blob/master/lib/waterline/utils/query/private/normalize-where-clause.js
+       - https://github.com/sailshq/waterline-sql-builder
+       - https://github.com/balderdashy/sails-docs/blob/master/contributing/adapter-specification.md
+       - http://sailsjs.com/documentation/concepts/extending-sails/adapters/available-adapters
+       - https://github.com/balderdashy/sails-disk/blob/master/index.js
+       - https://github.com/balderdashy/sails-postgresql/blob/master/helpers/select.js
+       - https://github.com/balderdashy/sails-mongo/
   - for transforming response content, obv. linkage needs to be transformable, but...
       - how does the notion of transforming linkage fit with the notion of transforming the request-derived query? I'd imagine that anyone transforming linkage (i.e., types and ids) might want to transform the type/id parsed from the url in the same way
   - but what about carl's use cases of using these transforms to fail requests? is this the right way to fail a delete request? what about how to fail (e.g. 403) a request to access a single resource, in the case that a request for a collection containing that resource would succeed (just with the resource omitted)?
@@ -45,7 +55,10 @@ Features needed for 3.0
       - Maybe hink of it as Request -> Query[] (with transformed payload, query) -> Results -> Transformed Results -> Response  
 
 - Nested includes
- 
+
+- Permissions
+   - Possibly useful reference: https://docs.scaphold.io/authentication/permissions/ 
+
 - Add features that JSON:API has been slow to add, but that have just proven essential...
    - [create with related resource] https://github.com/json-api/json-api/issues/795
       - solution for now: go with the approach at https://github.com/json-api/json-api/issues/795#issuecomment-312362533
